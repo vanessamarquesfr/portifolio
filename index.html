@@ -207,9 +207,13 @@ section h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:16px;max-width:20c
 .perfis-intro .intro{margin-bottom:24px;font-size:.97rem}
 .perfis-trilha{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .pcard{
+  position:relative;
   background:var(--branco);border:1px solid var(--cinza-claro);border-radius:18px;
   overflow:hidden;display:flex;flex-direction:column;transition:all .25s;
 }
+/* camada que torna o card inteiro clicavel, sem aninhar links */
+.pcard-capa{position:absolute;inset:0;z-index:1}
+.pcard-capa:focus-visible{outline:2px solid var(--roxo);outline-offset:3px;border-radius:18px}
 .pcard:hover{border-color:var(--roxo-claro);box-shadow:0 12px 34px rgba(109,40,217,.10);transform:translateY(-3px)}
 .pcard-top{padding:14px 14px 12px}
 .pcard-nome{font-weight:600;font-size:.88rem;line-height:1.25}
@@ -218,7 +222,7 @@ section h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:16px;max-width:20c
 .pcard-base{padding:14px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
 .pcard-cat{font-size:.78rem;color:var(--cinza)}
 .pcard-metrica{font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;color:var(--rosa);line-height:1.2}
-.pcard-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pcard-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .pcard-links a{
   font-size:.74rem;font-weight:600;color:var(--roxo);background:#F5F3FF;
   border:1px solid transparent;padding:5px 11px;border-radius:999px;transition:all .2s;
@@ -498,7 +502,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         </div>
         <div class="case-bloco">
           <div class="case-rot">Resultado</div>
-          <div class="case-txt">Mais de 50 milhões de acessos mensais no período de pico e 317 mil seguidores no perfil.</div>
+          <div class="case-txt">Mais de 50 milhões de acessos mensais no período de pico e 316 mil seguidores no perfil.</div>
         </div>
       </div>
 
@@ -547,7 +551,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         </div>
         <div class="case-bloco">
           <div class="case-rot">Resultado</div>
-          <div class="case-txt">24 mil seguidores no Instagram e canal de WhatsApp com 40 mil pessoas, construídos organicamente.</div>
+          <div class="case-txt">23,5 mil seguidores no Instagram e canal de WhatsApp com 40 mil pessoas, construídos organicamente.</div>
         </div>
       </div>
 
@@ -605,6 +609,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
       </div>
       <div class="perfis-trilha">
       <article class="pcard reveal">
+        <a class="pcard-capa" href="https://www.instagram.com/jornalcontabil/" target="_blank" rel="noopener" aria-label="Abrir o Instagram de Jornal Contábil"></a>
         <div class="pcard-top">
           <div>
             <div class="pcard-nome">Jornal Contábil</div>
@@ -614,13 +619,15 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         <img class="pcard-grade" src="https://animeflix.com.br/wp-content/uploads/2026/10/JC.jpg" alt="Peças criadas para Jornal Contábil" loading="lazy">
         <div class="pcard-base">
           <div class="pcard-cat">Informativo e contábil</div>
-          <div class="pcard-metrica">317 mil seguidores</div>
+          <div class="pcard-metrica">316 mil seguidores</div>
           <div class="pcard-links">
           <a href="https://www.instagram.com/jornalcontabil/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/company/jornalcontabil/posts/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
       </article>
       <article class="pcard reveal">
+        <a class="pcard-capa" href="https://www.instagram.com/animeflixbr/" target="_blank" rel="noopener" aria-label="Abrir o Instagram de AnimeFlix Brasil"></a>
         <div class="pcard-top">
           <div>
             <div class="pcard-nome">AnimeFlix Brasil</div>
@@ -630,7 +637,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         <img class="pcard-grade" src="https://animeflix.com.br/wp-content/uploads/2026/10/AF.jpg" alt="Peças criadas para AnimeFlix Brasil" loading="lazy">
         <div class="pcard-base">
           <div class="pcard-cat">Animes e cultura pop</div>
-          <div class="pcard-metrica">24 mil seguidores</div>
+          <div class="pcard-metrica">23,5 mil seguidores</div>
           <div class="pcard-links">
           <a href="https://www.instagram.com/animeflixbr/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.tiktok.com/@animeflixbr" target="_blank" rel="noopener">TikTok</a>
@@ -638,6 +645,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         </div>
       </article>
       <article class="pcard reveal">
+        <a class="pcard-capa" href="https://www.instagram.com/viveiroflorabrasil/" target="_blank" rel="noopener" aria-label="Abrir o Instagram de Viveiro Flora Brasil"></a>
         <div class="pcard-top">
           <div>
             <div class="pcard-nome">Viveiro Flora Brasil</div>
@@ -647,7 +655,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         <img class="pcard-grade" src="https://animeflix.com.br/wp-content/uploads/2026/10/Viveiro.jpg" alt="Peças criadas para Viveiro Flora Brasil" loading="lazy">
         <div class="pcard-base">
           <div class="pcard-cat">Agronegócio e sustentabilidade</div>
-          <div class="pcard-metrica">13 mil seguidores</div>
+          <div class="pcard-metrica">14 mil seguidores</div>
           <div class="pcard-links">
           <a href="https://www.instagram.com/viveiroflorabrasil/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.tiktok.com/@viveiroflorabrasil" target="_blank" rel="noopener">TikTok</a>
@@ -655,6 +663,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         </div>
       </article>
       <article class="pcard reveal">
+        <a class="pcard-capa" href="https://www.instagram.com/fritonopote/" target="_blank" rel="noopener" aria-label="Abrir o Instagram de Frito no Pote"></a>
         <div class="pcard-top">
           <div>
             <div class="pcard-nome">Frito no Pote</div>
@@ -714,8 +723,8 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
       </div>
     </div>
 
-    <div class="eyebrow reveal" style="margin-top:56px">Conteúdo editorial</div>
-    <h3 class="reveal" style="font-size:1.4rem;margin-bottom:22px">Portais em que escrevi e planejei pauta</h3>
+    <div class="eyebrow reveal" style="margin-top:56px">Gestão editorial</div>
+    <h3 class="reveal" style="font-size:1.4rem;margin-bottom:22px">Portais em que coordenei pauta, equipe de redação e parcerias</h3>
     <div class="lista-sites">
       <a class="site-item reveal" href="https://jornalcontabil.com.br" target="_blank" rel="noopener">
         <div>
@@ -779,7 +788,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         <div class="etapa-emp">Jornal Contábil</div>
         <div class="etapa-desc">
           Portal de contabilidade, finanças e empreendedorismo escalado a mais de 50 milhões de acessos mensais
-          no pico, com 317 mil seguidores no perfil social.
+          no pico, com 316 mil seguidores no perfil social.
         </div>
       </div>
     </div>
@@ -791,8 +800,8 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
     <div class="eyebrow reveal">Formação</div>
     <h2 class="reveal">Formação acadêmica</h2>
     <p class="intro reveal">
-      Três especializações cursadas em paralelo, escolhidas para fechar as lacunas entre
-      estratégia de marca, produção de imagem e produção de vídeo.
+      Graduação em marketing e três especializações cursadas em paralelo, escolhidas para
+      fechar as lacunas entre estratégia de marca, produção de imagem e produção de vídeo.
     </p>
 
     <div class="form-bloco">
@@ -802,10 +811,6 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
       </figure>
 
       <div class="form-lista">
-        <div class="preencher reveal">
-          Preencher: curso de graduação, instituição e ano de conclusão.
-        </div>
-
         <div class="form-item reveal">
           <span class="form-selo">MBA</span>
           <div class="form-curso">MBA em Branding</div>
@@ -825,6 +830,13 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
           <div class="form-curso">Fotografia</div>
           <div class="form-inst">Faculdade Líbano</div>
           <div class="form-per">dez. 2026 a jun. 2027</div>
+        </div>
+
+        <div class="form-item reveal">
+          <span class="form-selo">Graduação</span>
+          <div class="form-curso">Marketing</div>
+          <div class="form-inst">Universidade Cidade de São Paulo (Unicid)</div>
+          <div class="form-per">2018 a 2020</div>
         </div>
       </div>
     </div>
