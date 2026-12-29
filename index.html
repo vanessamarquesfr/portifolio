@@ -28,7 +28,9 @@
   --escuro:#1A1523;
   --cinza:#6B6478;
   --cinza-claro:#E8E4F0;
-  --fundo:#FBFAFF;
+  --fundo:#F5F2FB;
+  --faixa:#EDE8F7;
+  --off:#FBFAFF;
   --branco:#FFFFFF;
   --aviso:#FEF3C7;
   --aviso-borda:#F59E0B;
@@ -54,7 +56,7 @@ a{color:inherit;text-decoration:none}
 /* ---------- NAV ---------- */
 nav{
   position:sticky;top:0;z-index:100;
-  background:rgba(251,250,255,.88);
+  background:rgba(245,242,251,.88);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--cinza-claro);
 }
@@ -88,10 +90,15 @@ header::before{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,
     var(--fundo) 0%,
-    rgba(251,250,255,.92) 24%,
-    rgba(251,250,255,.70) 40%,
-    rgba(251,250,255,.30) 52%,
-    rgba(251,250,255,0) 64%);
+    rgba(245,242,251,.92) 24%,
+    rgba(245,242,251,.70) 40%,
+    rgba(245,242,251,.30) 52%,
+    rgba(245,242,251,0) 64%);
+}
+/* Dissolve a borda de baixo da imagem do topo, para nao virar uma linha reta */
+header::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(245,242,251,0) 0%,rgba(245,242,251,.65) 55%,var(--fundo) 100%);
 }
 /* Container mais largo so no topo, para o texto comecar na borda esquerda.
    width:100% e obrigatorio: sem ele o .wrap encolhe ate o tamanho do texto,
@@ -119,9 +126,9 @@ header h1 em{font-style:normal;color:var(--roxo)}
   header::before{
     background:linear-gradient(90deg,
       var(--fundo) 0%,
-      rgba(251,250,255,.96) 34%,
-      rgba(251,250,255,.62) 56%,
-      rgba(251,250,255,.08) 80%);
+      rgba(245,242,251,.96) 34%,
+      rgba(245,242,251,.62) 56%,
+      rgba(245,242,251,.08) 80%);
   }
   .hero-txt{max-width:none}
 }
@@ -129,8 +136,8 @@ header h1 em{font-style:normal;color:var(--roxo)}
   header{min-height:0;padding:56px 0 48px;background-position:70% 50%}
   header::before{
     background:linear-gradient(180deg,
-      rgba(251,250,255,.90) 0%,
-      rgba(251,250,255,.93) 55%,
+      rgba(245,242,251,.90) 0%,
+      rgba(245,242,251,.93) 55%,
       var(--fundo) 100%);
   }
 }
@@ -142,6 +149,7 @@ header h1 em{font-style:normal;color:var(--roxo)}
 
 /* ---------- SEÇÕES ---------- */
 section{padding:72px 0}
+.faixa{background:var(--faixa)}
 .eyebrow{
   font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   color:var(--rosa);margin-bottom:12px;
@@ -166,7 +174,7 @@ section h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:16px;max-width:20c
 .card li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--roxo-claro)}
 .card-icone{
   width:74px;height:74px;border-radius:16px;overflow:hidden;margin-bottom:16px;
-  background:var(--fundo);border:1px solid var(--cinza-claro);
+  background:var(--off);border:1px solid var(--cinza-claro);
 }
 .card-icone img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -371,7 +379,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
       <div class="disponivel"><span class="ponto"></span> Aberta a oportunidades remotas</div>
         <h1>Marketing digital <em>ponta a ponta</em>, da estratégia ao código.</h1>
         <p class="sub">
-          Sou publicitária e coordeno o marketing de um grupo com <strong>três marcas simultâneas</strong>.
+          Sou publicitária e coordeno o marketing de um grupo com <strong>três marcas simultâneas</strong>, <strong>B2B e B2C</strong>.
           Na prática, isso significa planejar a estratégia, rodar <strong>tráfego pago</strong>,
           supervisionar o <strong>CRM</strong>, produzir conteúdo, <strong>desenvolver os sites</strong>
           e construir os <strong>painéis de dados</strong> que medem tudo isso.
@@ -388,6 +396,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
           <span class="tag">SEO e conteúdo</span>
           <span class="tag">WordPress e Elementor</span>
           <span class="tag">Dashboards e dados</span>
+          <span class="tag">B2B e B2C</span>
           <span class="tag">Gestão de equipe</span>
         </div>
     </div>
@@ -478,7 +487,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
   </div>
 </section>
 
-<section id="cases">
+<section id="cases" class="faixa">
   <div class="wrap">
     <div class="eyebrow reveal">Cases</div>
     <h2 class="reveal">Problema, o que eu fiz, o que mudou</h2>
@@ -513,7 +522,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         </div>
         <div class="case-bloco">
           <div class="case-rot">Desafio</div>
-          <div class="case-txt">Rodar aquisição paga para três marcas com públicos e ciclos de venda diferentes, dentro de um orçamento único.</div>
+          <div class="case-txt">Rodar aquisição paga para três marcas que vendem para públicos B2B e B2C ao mesmo tempo, com ciclos de venda diferentes e orçamento único.</div>
         </div>
         <div class="case-bloco">
           <div class="case-rot">O que eu fiz</div>
@@ -684,7 +693,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
   </div>
 </section>
 
-<section id="sites">
+<section id="sites" class="faixa">
   <div class="wrap">
     <div class="sites-bloco">
       <div class="sites-intro reveal">
@@ -763,7 +772,8 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         <div class="etapa-emp">Grupo Flora Brasil</div>
         <div class="etapa-per">Desde julho de 2026</div>
         <div class="etapa-desc">
-          Coordenação do marketing de três marcas: Viveiro Flora Brasil, Novo Ciclo e Lótus Soluções Ambientais.
+          Coordenação do marketing de três marcas: Viveiro Flora Brasil, Novo Ciclo e Lótus Soluções Ambientais,
+          atendendo público B2B (produtores, lojistas e empresas) e B2C (consumidor final) ao mesmo tempo.
           Tráfego pago, CRM, social, conteúdo, desenvolvimento dos sites, endomarketing e painéis internos de gestão.
         </div>
       </div>
@@ -795,7 +805,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
   </div>
 </section>
 
-<section id="formacao">
+<section id="formacao" class="faixa">
   <div class="wrap">
     <div class="eyebrow reveal">Formação</div>
     <h2 class="reveal">Formação acadêmica</h2>
@@ -855,6 +865,7 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         <span class="ferr destaque">Meta Ads Manager</span>
         <span class="ferr destaque">TikTok Ads Manager</span>
         <span class="ferr">Meta Business Suite</span>
+        <span class="ferr">Google Ads</span>
       </div>
     </div>
 
@@ -866,6 +877,14 @@ footer{padding:36px 0;border-top:1px solid var(--cinza-claro);margin-top:72px}
         <span class="ferr destaque">Google Apps Script</span>
         <span class="ferr">Google Sheets</span>
         <span class="ferr">Dashboards próprios</span>
+      </div>
+    </div>
+
+    <div class="ferr-grupo reveal">
+      <div class="ferr-titulo">Monetização</div>
+      <div class="ferr-lista">
+        <span class="ferr destaque">Google AdSense</span>
+        <span class="ferr destaque">Google Ad Manager</span>
       </div>
     </div>
 
